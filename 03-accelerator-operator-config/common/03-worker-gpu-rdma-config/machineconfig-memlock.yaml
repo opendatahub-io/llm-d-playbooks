@@ -1,10 +1,11 @@
 apiVersion: machineconfiguration.openshift.io/v1
 kind: MachineConfig
 metadata:
-  name: 99-a100-gpu-crio-memlock
+  name: 99-gpu-worker-crio-memlock
   labels:
-    # Targets the custom a100-gpu MachineConfigPool.
-    machineconfiguration.openshift.io/role: a100-gpu
+    # Change this to match your GPU worker MachineConfigPool name.
+    # If your GPU nodes use the default "worker" pool, leave as-is.
+    machineconfiguration.openshift.io/role: worker
 spec:
   config:
     ignition:
